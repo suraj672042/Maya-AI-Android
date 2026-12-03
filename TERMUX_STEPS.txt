@@ -1,0 +1,18 @@
+Termux में (एक बार):
+  pkg update -y
+  pkg install -y git gh unzip
+  termux-setup-storage
+  gh auth login        # GitHub.com, HTTPS, "Login with a web browser" चुनिए
+
+फिर (ज़िप को Downloads में रखकर):
+  cd ~
+  unzip -o ~/storage/downloads/maya-project.zip
+  gh repo clone suraj672042/Maya-AI-Android
+  cd Maya-AI-Android
+  git rm -r -q --ignore-unmatch "likhein:app" .github/workflows/github HomeScreen.kt SettingsScreen.kt
+  cp -r ~/maya/. .
+  git add -A
+  git commit -m "Maya: full project"
+  git push
+
+पूरा होने पर गिटहब में Actions टैब खोलिए, बिल्ड खुद शुरू होगी।
